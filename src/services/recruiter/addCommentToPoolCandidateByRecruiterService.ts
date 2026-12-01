@@ -1,7 +1,7 @@
 import TalentPoolCandidatesModel from '../../model/talentPoolCandidatesModel';
 
 const addCommentToPoolCandidateByRecruiter = async ({ id, comment, callStartsAt, callEndsAt, userId }: any) => {
-    let result = await TalentPoolCandidatesModel.findByIdAndUpdate(id, {
+    const result = await TalentPoolCandidatesModel.findByIdAndUpdate(id, {
         lastUpdatedAt: new Date(),
         $push: {
             comments: {

@@ -8,6 +8,7 @@
     "start": "nodemon dist/index.js",
     "dev": "nodemon src/index.ts",
     "test": "jest",
+    "lint": "eslint src",
     "coverage": "jest --coverage",
     "migrate:coding-test-case-indexes": "node scripts/migrate-coding-task-test-case-indexes.js",
     "seed:wandbox": "node scripts/seed-wandbox-languages.js"

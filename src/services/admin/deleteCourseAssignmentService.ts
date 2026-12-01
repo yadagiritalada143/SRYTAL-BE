@@ -18,7 +18,7 @@ const deleteCourseAssignment = async (courseAssignmentId: string): Promise<any> 
     } catch (error: any) {
         console.error(`Error in deleting course assignment: ${error.message}`);
         throw error;
-    };
+    }
 };
 
 export default { deleteCourseAssignment };

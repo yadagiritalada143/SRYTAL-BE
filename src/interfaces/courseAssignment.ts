@@ -18,7 +18,7 @@ export interface ICourseAssignment  extends Document {
     reminderScheduleStartDate?: Date | null;
     createdAt: Date;
     updatedAt: Date;
-};
+}
 
 export interface IAssignedCourseForEmployee {
     courseAssignmentId: string;

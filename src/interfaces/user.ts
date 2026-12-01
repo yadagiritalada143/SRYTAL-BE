@@ -28,16 +28,16 @@ export interface IUser extends Document {
   presentAddress?: string;
   permanentAddress?: string;
   refreshToken?: string;
-};
+}
 
 export interface FetchEmployeeDetailsResponse {
   success: boolean;
   usersList?: any;
-};
+}
 
 export interface UpdateProfileResponse {
   success: boolean;
-};
+}
 
 export interface IFetchUserResponse {
     success: boolean;

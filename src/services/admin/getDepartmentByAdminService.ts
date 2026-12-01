@@ -6,7 +6,7 @@ const getDepartmentByAdmin = async (_id: string): Promise<IDepartment | null> =>
         return await DepartmentModel.findOne({_id});
     } catch (error: any) {
         throw new Error('Error in fetching department details');
-    };
+    }
 };
 
 export default { getDepartmentByAdmin };

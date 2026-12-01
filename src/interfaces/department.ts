@@ -16,4 +16,4 @@ export interface updateDepartmentResponse {
 export interface deleteDepartmentResponse {
     success: boolean;
     responseAfterDelete?: any;
-};
+}

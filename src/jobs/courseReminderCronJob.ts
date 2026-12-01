@@ -52,7 +52,7 @@ const sendCourseReminders = async () => {
     if (!assignmentsDueForReminder || assignmentsDueForReminder.length === 0) {
       console.log('Course Reminder Cron: No incomplete assignments are due for a reminder.');
       return;
-    };
+    }
 
     const employeeIds = assignmentsDueForReminder.map((assignment: any) => assignment.employeeId);
     const employees = await UserModel.find({ _id: { $in: employeeIds } })

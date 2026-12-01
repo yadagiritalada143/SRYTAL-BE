@@ -7,4 +7,4 @@ export interface IUserOpenRouterKey extends Document {
     openrouterKey: string;
     createdAt?: Date;
     updatedAt?: Date;
-};
+}

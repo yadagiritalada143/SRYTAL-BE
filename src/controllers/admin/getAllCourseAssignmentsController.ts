@@ -27,7 +27,7 @@ const getAllCourseAssignments = async (req: Request, res: Response) => {
             success: false,
             message: COURSE_ASSIGNMENT_ERRORS_MESSAGES.COURSE_ASSIGNMENT_FETCH_ERROR_MESSAGE,
         });
-    };
+    }
 };
 
 export default { getAllCourseAssignments };

@@ -33,7 +33,7 @@ const getPoolCompanyDetails = (): Promise<any> => {
 
 
 const getPoolCompanyDetailsById = async (id: string) => {
-    let poolCompanyDetails = await PoolCompaniesModel
+    const poolCompanyDetails = await PoolCompaniesModel
         .findOne({ _id: id })
         .populate('comments.userId', 'firstName lastName');
 

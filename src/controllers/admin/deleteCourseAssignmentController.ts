@@ -34,7 +34,7 @@ const deleteCourseAssignment = async (req: Request, res: Response) => {
             success: false,
             message: COURSE_ASSIGNMENT_ERRORS_MESSAGES.COURSE_ASSIGNMENT_DELETE_ERROR_MESSAGE,
         });
-    };
+    }
 };
 
 export default { deleteCourseAssignment };

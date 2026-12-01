@@ -4,7 +4,7 @@ interface IFeedbackAttributes extends Document {
     name: string;
     createdAt?: Date;
     updatedAt?: Date;
-};
+}
 
 export interface updateFeedbackAttributeResponse {
     success: boolean;
@@ -19,6 +19,6 @@ export interface FetchAllFeedbackAttributes {
  export interface DeleteFeedbackAttributeByAdminResponse {
     success: boolean;
     responseAfterDelete?: any;
- };
+ }
 
 export default IFeedbackAttributes;
