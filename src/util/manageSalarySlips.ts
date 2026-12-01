@@ -40,11 +40,11 @@ const generateSalarySlipFileName = (employeeName: string, payPeriod: string): st
 const uploadSalarySlipToS3 = async (params: IUploadSalarySlipParams): Promise<{ success: boolean; location?: string; error?: string }> => {
     const { mongoId, employeeName, payPeriod, pdfBuffer } = params;
 
-    console.warn('1. [ManageSalarySlips] uploadSalarySlipToS3 called');
-    console.warn('2. [ManageSalarySlips] Employee ID (mongoId):', mongoId);
-    console.warn('3. [ManageSalarySlips] Employee Name:', employeeName);
-    console.warn('4. [ManageSalarySlips] Pay Period:', payPeriod);
-    console.warn('5. [ManageSalarySlips] PDF Buffer size:', pdfBuffer ? pdfBuffer.length + ' bytes' : 'NO BUFFER');
+    console.warn('[ManageSalarySlips] 1->uploadSalarySlipToS3 called');
+    console.warn('[ManageSalarySlips] 2->Employee ID (mongoId):', mongoId);
+    console.warn('[ManageSalarySlips] 3->Employee Name:', employeeName);
+    console.warn('[ManageSalarySlips] 4->Pay Period:', payPeriod);
+    console.warn('[ManageSalarySlips] 5->PDF Buffer size:', pdfBuffer ? pdfBuffer.length + ' bytes' : 'NO BUFFER');
 
     if (!pdfBuffer || pdfBuffer.length === 0) {
         console.error('[ManageSalarySlips] ERROR: PDF buffer is empty or undefined!');
@@ -55,9 +55,9 @@ const uploadSalarySlipToS3 = async (params: IUploadSalarySlipParams): Promise<{ 
         const fileName = generateSalarySlipFileName(employeeName, payPeriod);
         const s3Key = `${salarySlipsFolder}/${mongoId}/${fileName}`;
 
-        console.warn('6. [ManageSalarySlips] Generated file name:', fileName);
-        console.warn('7. [ManageSalarySlips] S3 Key:', s3Key);
-        console.warn('8. [ManageSalarySlips] Target Bucket:', bucketName);
+        console.warn('[ManageSalarySlips] 6->Generated file name:', fileName);
+        console.warn('[ManageSalarySlips] 7->S3 Key:', s3Key);
+        console.warn('[ManageSalarySlips] 8->Target Bucket:', bucketName);
 
         const uploadParams = {
             Bucket: bucketName,
@@ -66,7 +66,7 @@ const uploadSalarySlipToS3 = async (params: IUploadSalarySlipParams): Promise<{ 
             ContentType: 'application/pdf',
         };
 
-        console.warn('9. [ManageSalarySlips] Starting S3 upload...');
+        console.warn('[ManageSalarySlips] 9->Starting S3 upload...');
 
         return new Promise((resolve, reject) => {
             s3Client.upload(uploadParams, (error: any, data: any) => {
@@ -79,9 +79,9 @@ const uploadSalarySlipToS3 = async (params: IUploadSalarySlipParams): Promise<{ 
                     reject({ success: false, error: error.message });
                     return;
                 }
-                console.warn('10. [ManageSalarySlips] S3 Upload SUCCESS!');
-                console.warn('11. [ManageSalarySlips] File Location:', data?.Location);
-                console.warn('12. [ManageSalarySlips] S3 Key:', s3Key);
+                console.warn('[ManageSalarySlips] 10->S3 Upload SUCCESS!');
+                console.warn('[ManageSalarySlips] 11->File Location:', data?.Location);
+                console.warn('[ManageSalarySlips] 12->S3 Key:', s3Key);
                 resolve({ success: true, location: data?.Location });
             });
         });
