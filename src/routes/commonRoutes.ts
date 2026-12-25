@@ -7,6 +7,7 @@ import getOrganizationThemesController from '../controllers/common/getOrganizati
 import getEmployeeDetailsController from '../controllers/common/getEmployeeDetailsController';
 import getEmployeeDashboardController from '../controllers/common/getEmployeeDashboardController';
 import getMyNavMenuController from '../controllers/common/getMyNavMenuController';
+import getSeasonalThemeController from '../controllers/common/getSeasonalThemeController';
 import uploadProfileImageController from '../controllers/common/uploadProfileImageController';
 import getProfileImageController from '../controllers/common/getProfileImageController';
 import validateJWT from '../middlewares/validateJWT';
@@ -3406,5 +3407,18 @@ commonRouter.put('/reordermodules', validateJWT, validateBody(reorderCourseModul
  *         description: Internal server error
  */
 commonRouter.put('/updatecourse', validateJWT, upload.single('thumbnail'), validateBody(updateCourseSchema), updateCourseController.updateCourse);
+
+/**
+ * @swagger
+ * /getSeasonalTheme:
+ *   get:
+ *     summary: Get the global seasonal theme configuration (e.g. winter snow & festive logo)
+ *     tags:
+ *       - Common
+ *     responses:
+ *       200:
+ *         description: Seasonal theme fetched successfully
+ */
+commonRouter.get('/getSeasonalTheme', getSeasonalThemeController.getSeasonalTheme);
 
 export default commonRouter;
