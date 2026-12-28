@@ -66,6 +66,9 @@ const getCourseAssignmentDetailsController_1 = __importDefault(require("../contr
 const deleteCourseAssignmentController_1 = __importDefault(require("../controllers/admin/deleteCourseAssignmentController"));
 const fetchAssignedCoursesForEmployeeController_1 = __importDefault(require("../controllers/admin/fetchAssignedCoursesForEmployeeController"));
 const authorizeAdmin_1 = __importDefault(require("../middlewares/authorizeAdmin"));
+const validateBody_1 = __importDefault(require("../middlewares/validateBody"));
+const seasonalThemeSchema_1 = require("../middlewares/schemas/seasonalThemeSchema");
+const updateSeasonalThemeController_1 = __importDefault(require("../controllers/admin/updateSeasonalThemeController"));
 const adminRouter = express_1.default.Router();
 adminRouter.post('/login', commonController_1.default.login);
 /**
@@ -4130,4 +4133,44 @@ adminRouter.delete('/deletecourseassignment/:courseAssignmentId', validateJWT_1.
  *                   example: Error occurred while fetching assigned courses for the employee !
  */
 adminRouter.get('/courses/assigned/:userId', validateJWT_1.default, authorizeAdmin_1.default, fetchAssignedCoursesForEmployeeController_1.default.fetchAssignedCoursesForEmployee);
+/**
+ * @swagger
+ * /admin/updateSeasonalTheme:
+ *   put:
+ *     summary: Update global seasonal theme configuration (Admin only)
+ *     tags:
+ *       - Admin
+ *     security:
+ *       - BearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - enabled
+ *             properties:
+ *               enabled:
+ *                 type: boolean
+ *               intensity:
+ *                 type: string
+ *                 enum: [light, medium, heavy]
+ *               showSnowman:
+ *                 type: boolean
+ *               showLights:
+ *                 type: boolean
+ *               showBanner:
+ *                 type: boolean
+ *               showFrost:
+ *                 type: boolean
+ *               bannerText:
+ *                 type: string
+ *               seasonalLogo:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Seasonal theme updated successfully
+ */
+adminRouter.put('/updateSeasonalTheme', validateJWT_1.default, authorizeAdmin_1.default, (0, validateBody_1.default)(seasonalThemeSchema_1.updateSeasonalThemeSchema), updateSeasonalThemeController_1.default.updateSeasonalTheme);
 exports.default = adminRouter;

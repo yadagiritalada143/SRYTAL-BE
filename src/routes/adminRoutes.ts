@@ -61,6 +61,9 @@ import getCourseAssignmentDetailsController from '../controllers/admin/getCourse
 import deleteCourseAssignmentController from '../controllers/admin/deleteCourseAssignmentController';
 import fetchAssignedCoursesForEmployeeController from '../controllers/admin/fetchAssignedCoursesForEmployeeController';
 import authorizeAdmin from '../middlewares/authorizeAdmin';
+import validateBody from '../middlewares/validateBody';
+import { updateSeasonalThemeSchema } from '../middlewares/schemas/seasonalThemeSchema';
+import updateSeasonalThemeController from '../controllers/admin/updateSeasonalThemeController';
 
 const adminRouter: Router = express.Router();
 
@@ -4193,5 +4196,51 @@ adminRouter.delete('/deletecourseassignment/:courseAssignmentId', validateJWT, d
 
 adminRouter.get('/courses/assigned/:userId', validateJWT, authorizeAdmin, fetchAssignedCoursesForEmployeeController.fetchAssignedCoursesForEmployee);
 
+/**
+ * @swagger
+ * /admin/updateSeasonalTheme:
+ *   put:
+ *     summary: Update global seasonal theme configuration (Admin only)
+ *     tags:
+ *       - Admin
+ *     security:
+ *       - BearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - enabled
+ *             properties:
+ *               enabled:
+ *                 type: boolean
+ *               intensity:
+ *                 type: string
+ *                 enum: [light, medium, heavy]
+ *               showSnowman:
+ *                 type: boolean
+ *               showLights:
+ *                 type: boolean
+ *               showBanner:
+ *                 type: boolean
+ *               showFrost:
+ *                 type: boolean
+ *               bannerText:
+ *                 type: string
+ *               seasonalLogo:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Seasonal theme updated successfully
+ */
+adminRouter.put(
+    '/updateSeasonalTheme',
+    validateJWT,
+    authorizeAdmin,
+    validateBody(updateSeasonalThemeSchema),
+    updateSeasonalThemeController.updateSeasonalTheme
+);
 
 export default adminRouter;
