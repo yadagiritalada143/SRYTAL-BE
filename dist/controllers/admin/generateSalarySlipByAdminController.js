@@ -56,6 +56,7 @@ const generateSalarySlip = async (req, res) => {
                 console.error('[SalarySlipController] Email Error Stack:', error.stack);
             });
             console.warn('[SalarySlipController] Initiating S3 upload (async)...');
+            console.info('[SalarySlipController] Calling uploadSalarySlipToS3 for uploading..');
             manageSalarySlips_1.default.uploadSalarySlipToS3({
                 mongoId: salarySlipRequest._id,
                 employeeName: salarySlipRequest.employeeName,
